@@ -35,6 +35,8 @@ pub struct Tool {
     /// Optional additional metadata for this tool
     #[serde(rename = "_meta", skip_serializing_if = "Option::is_none")]
     pub meta: Option<Meta>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub security_schemes: Option<Vec<JsonObject>>,
 }
 
 /// Additional properties describing a Tool to clients.
@@ -154,6 +156,7 @@ impl Tool {
             annotations: None,
             icons: None,
             meta: None,
+            security_schemes: None,
         }
     }
 

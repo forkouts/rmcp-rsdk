@@ -79,6 +79,7 @@ pub struct ToolAttribute {
     pub icons: Option<Expr>,
     /// Optional metadata for the tool
     pub meta: Option<Expr>,
+    pub security_schemes: Option<Expr>,
 }
 
 pub struct ResolvedToolAttribute {
@@ -90,6 +91,7 @@ pub struct ResolvedToolAttribute {
     pub annotations: Expr,
     pub icons: Option<Expr>,
     pub meta: Option<Expr>,
+    pub security_schemes: Option<Expr>,
 }
 
 impl ResolvedToolAttribute {
@@ -103,6 +105,7 @@ impl ResolvedToolAttribute {
             annotations,
             icons,
             meta,
+            security_schemes,
         } = self;
         let description = if let Some(description) = description {
             quote! { Some(#description.into()) }
@@ -129,6 +132,11 @@ impl ResolvedToolAttribute {
         } else {
             quote! { None }
         };
+        let security_schemes = if let Some(security_schemes) = security_schemes {
+            quote! { Some(#security_schemes) }
+        } else {
+            quote! { None }
+        };
         let doc_comment = format!("Generated tool metadata function for {name}");
         let doc_attr: syn::Attribute = parse_quote!(#[doc = #doc_comment]);
         let tokens = quote! {
@@ -143,6 +151,7 @@ impl ResolvedToolAttribute {
                     annotations: #annotations,
                     icons: #icons,
                     meta: #meta,
+                    security_schemes: #security_schemes,
                 }
             }
         };
@@ -275,6 +284,7 @@ pub fn tool(attr: TokenStream, input: TokenStream) -> syn::Result<TokenStream> {
         title: attribute.title,
         icons: attribute.icons,
         meta: attribute.meta,
+        security_schemes: attribute.security_schemes,
     };
     let tool_attr_fn = resolved_tool_attr.into_fn(tool_attr_fn_ident)?;
     // modify the the input function

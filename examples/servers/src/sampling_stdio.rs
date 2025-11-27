@@ -124,6 +124,7 @@ impl ServerHandler for SamplingDemoServer {
                 annotations: None,
                 icons: None,
                 meta: None,
+                security_schemes: None,
             }],
             next_cursor: None,
         })
